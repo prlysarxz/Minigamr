@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251f">
+<title>PROMINING — Farm</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1713;--panel:#142720;--panel2:#1b342a;--green:#8be0a1;--mint:#c7f5d2;--muted:#9bb3a4;--gold:#ffd477;--line:#294638}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#244d38 0,#10251d 42%,#09120f 100%);color:#f3fff5;font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(18px + env(safe-area-inset-bottom))}
+.app{max-width:520px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 2px 18px}.brand{font-weight:900;letter-spacing:1.5px;font-size:21px}.brand span{color:var(--green)}.tag{font-size:11px;color:var(--mint);background:#254a37;padding:6px 10px;border-radius:30px;border:1px solid #3a684d}
+.hero{background:linear-gradient(135deg,#234a35,#183629 55%,#12271f);border:1px solid #3a6349;border-radius:24px;padding:18px;box-shadow:0 16px 40px #0005}.herohead{display:flex;justify-content:space-between;align-items:center;color:#c8e6d0;font-size:13px}.level{background:#0e241a;padding:6px 10px;border-radius:20px;color:var(--gold);font-weight:700}.balance{font-size:38px;font-weight:900;letter-spacing:-1px;margin:8px 0 2px}.balance small{font-size:13px;color:var(--gold);letter-spacing:1px}.sub{color:#b3cdbb;font-size:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.stat{background:#10291f;border:1px solid #345943;border-radius:14px;padding:11px}.stat label{display:block;color:#9eb9a7;font-size:11px}.stat b{font-size:17px}
+.section{margin-top:19px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sectiontitle h2{font-size:16px;margin:0}.sectiontitle span{font-size:11px;color:var(--muted)}
+.field{background:linear-gradient(180deg,#1c392b,#12271e);border:1px solid #355c43;border-radius:22px;padding:12px}.sky{height:78px;border-radius:15px;background:linear-gradient(#9bd8d0,#d2e8b1 70%,#8dbb69 70%);position:relative;overflow:hidden}.sun{position:absolute;right:23px;top:12px;width:28px;height:28px;border-radius:50%;background:#ffe49b;box-shadow:0 0 25px #ffe49b}.cloud{position:absolute;left:28px;top:20px;color:#fff;font-size:26px;opacity:.85}.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.plot{min-height:103px;border-radius:15px;border:1px solid #52724d;background:linear-gradient(180deg,#a2bd73 0%,#63874b 32%,#68472d 33%,#543821 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#fff;cursor:pointer;padding:8px;text-align:center}.plot:disabled{opacity:.8}.plot .crop{font-size:28px;line-height:1.1}.plot strong{font-size:12px}.plot small{font-size:10px;color:#f5e4bd}.plot.ready{border-color:#f5d27b;box-shadow:inset 0 0 0 1px #f5d27b,0 0 15px #ffd47730}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.btn{border:0;border-radius:14px;padding:13px 10px;font-weight:800;font-size:13px;cursor:pointer}.primary{background:linear-gradient(135deg,#a7f0b4,#63c982);color:#102719}.secondary{background:#203d30;color:#e5ffeb;border:1px solid #41644c}.btn:active,.plot:active{transform:scale(.98)}.notice{margin-top:14px;background:#172b22;border:1px solid #2d4b39;border-radius:14px;padding:11px;color:#b8d0bf;font-size:11px;line-height:1.6}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#e3ffea;color:#12301d;padding:10px 16px;border-radius:30px;font-size:12px;font-weight:800;box-shadow:0 8px 25px #0006;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}.toast.show{opacity:1}.footer{text-align:center;color:#779283;font-size:10px;margin:18px 0 8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand">PRO<span>MINING</span></div><div class="tag">🌱 FARM DEMO</div></header>
+  <section class="hero">
+    <div class="herohead"><span>🌾 Your farm wallet</span><span class="level">LEVEL 1</span></div>
+    <div class="balance"><span id="points">100</span> <small>PTS</small></div>
+    <div class="sub">စိုက်ပျိုးပါ · ရိတ်သိမ်းပါ · Point စုပါ</div>
+    <div class="stats">
+      <div class="stat"><label>🌱 Seeds</label><b id="seeds">5</b></div>
+      <div class="stat"><label>🌾 Harvested</label><b id="harvested">0</b></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sectiontitle"><h2>My Farm</h2><span>မြေကွက်ကိုနှိပ်ပြီး စိုက်ပါ</span></div>
+    <div class="field">
+      <div class="sky"><div class="sun"></div><div class="cloud">☁</div></div>
+      <div class="plots" id="plots"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="plantAll">🌱 Plant All</button>
+      <button class="btn secondary" id="harvestAll">🧺 Harvest All</button>
+    </div>
+  </section>
+  <div class="notice">💡 <b>Demo စည်းမျဉ်း</b><br>မျိုးစေ့တစ်စေ့ = 10 PTS · ရိတ်သိမ်းချိန် = 10 စက္ကန့် · တစ်ကြိမ်ရိတ်သိမ်း = 25 PTS။ ဒီစမ်းသပ်ဗားရှင်းမှာ Point တွေကို ဒီဖုန်းရဲ့ browser ထဲမှာပဲ သိမ်းထားပါတယ်။ TON အစစ် သို့မဟုတ် ငွေထုတ်ယူနိုင်တဲ့ Reward မဟုတ်ပါ။</div>
+  <div class="footer">PROMINING · POINTS-ONLY TEST VERSION</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+ const tg=window.Telegram?.WebApp;
+ if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#10251f');tg.setBackgroundColor('#0b1713')}catch(e){}}
+ const KEY='promining_demo_v1';
+ const fresh=()=>({points:100,seeds:5,harvested:0,plots:Array(6).fill(null)});
+ let state;
+ try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){state=fresh()}
+ if(!state.plots||state.plots.length!==6)state=fresh();
+ const $=id=>document.getElementById(id);
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+ function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1700)}
+ function render(){
+  $('points').textContent=state.points.toLocaleString();
+  $('seeds').textContent=state.seeds;
+  $('harvested').textContent=state.harvested;
+  $('plots').innerHTML='';
+  state.plots.forEach((p,i)=>{
+   const b=document.createElement('button');b.className='plot'+(p&&Date.now()>=p.readyAt?' ready':'');
+   if(!p){b.innerHTML='<span class="crop">🟫</span><strong>Empty Plot</strong><small>စိုက်ရန် 10 PTS</small>';b.onclick=()=>plant(i)}
+   else if(Date.now()>=p.readyAt){b.innerHTML='<span class="crop">🌾</span><strong>Ready!</strong><small>နှိပ်ပြီး +25 PTS</small>';b.onclick=()=>harvest(i)}
+   else {const sec=Math.max(1,Math.ceil((p.readyAt-Date.now())/1000));b.innerHTML='<span class="crop">🌱</span><strong>Growing...</strong><small>'+sec+' sec</small>';b.disabled=true}
+   $('plots').appendChild(b);
+  });
+ }
+ function plant(i){
+  if(state.seeds<1){toast('မျိုးစေ့ မလုံလောက်ပါ');return}
+  if(state.plots[i])return;
+  state.seeds--;state.plots[i]={readyAt:Date.now()+10000};save();render();toast('မျိုးစေ့ စိုက်ပြီးပါပြီ 🌱');
+ }
+ function harvest(i){
+  const p=state.plots[i];if(!p||Date.now()<p.readyAt)return;
+  state.plots[i]=null;state.points+=25;state.seeds++;state.harvested++;save();render();toast('+25 PTS ရရှိပါပြီ 🎉');
+ }
+ $('plantAll').onclick=()=>{
+  let planted=0;
+  state.plots.forEach((p,i)=>{if(!p&&state.seeds>0&&state.points>=10){state.points-=10;state.seeds--;state.plots[i]={readyAt:Date.now()+10000};planted++}});
+  save();render();toast(planted?planted+' ကွက် စိုက်ပြီးပါပြီ':'စိုက်ရန် မျိုးစေ့/Point မလုံလောက်ပါ');
+ };
+ $('harvestAll').onclick=()=>{
+  let count=0;
+  state.plots.forEach((p,i)=>{if(p&&Date.now()>=p.readyAt){state.plots[i]=null;state.points+=25;state.seeds++;state.harvested++;count++}});
+  save();render();toast(count?count+' ကွက် ရိတ်သိမ်းပြီး +'+(count*25)+' PTS':'ရိတ်သိမ်းရန် မမှည့်သေးပါ');
+ };
+ render();setInterval(render,1000);
+})();
+</script>
+</body>
+</html>
